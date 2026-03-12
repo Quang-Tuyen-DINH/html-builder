@@ -1,0 +1,19 @@
+.canvas {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--color-bg-subtle);
+  padding: var(--space-10) var(--space-6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.canvas-page {
+  width: 100%;
+  padding: var(--space-10) var(--space-8);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  min-height: 400px;
+  transition:
+    max-width 0.2s ease,
+    background-color 0.2s ease;
+}
