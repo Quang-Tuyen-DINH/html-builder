@@ -1,0 +1,15 @@
+.template-preview {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/*
+  The canvas renders at the template's real maxWidth, then CSS scale()
+  shrinks the whole block uniformly. overflow:hidden on the parent clips it.
+  content-visibility:auto skips off-screen rendering for large galleries.
+*/
+.template-preview__canvas {
+  content-visibility: auto;
+}

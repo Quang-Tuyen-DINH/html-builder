@@ -1,0 +1,19 @@
+.gallery {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-15) var(--space-6);
+}
+
+.gallery__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  margin: 0 0 var(--space-10);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-6);
+}
