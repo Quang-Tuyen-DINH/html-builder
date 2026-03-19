@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useDebounce } from "../../../hooks/useDebounce";
 import "./controls.css";
 
 interface SliderControlProps {
@@ -8,6 +10,7 @@ interface SliderControlProps {
   step?: number;
   unit?: string;
   onChange: (value: number) => void;
+  debounceMs?: number;
 }
 
 export function SliderControl({
@@ -18,13 +21,26 @@ export function SliderControl({
   step = 1,
   unit = "",
   onChange,
+  debounceMs = 75,
 }: SliderControlProps) {
+  const [localValue, setLocalValue] = useState(value);
+
+  useEffect(() => {
+    setLocalValue(value);
+  }, [value]);
+
+  const debouncedValue = useDebounce(localValue, debounceMs);
+
+  useEffect(() => {
+    if (debouncedValue !== value) onChange(debouncedValue);
+  }, [debouncedValue, value, onChange]);
+
   return (
     <div className="control">
       <div className="control__label-row">
         <label className="control__label">{label}</label>
         <span className="control__value">
-          {value}
+          {localValue}
           {unit}
         </span>
       </div>
@@ -34,8 +50,8 @@ export function SliderControl({
         min={min}
         max={max}
         step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={localValue}
+        onChange={(e) => setLocalValue(Number(e.target.value))}
       />
     </div>
   );
